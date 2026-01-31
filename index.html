@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Free Game Coins – Rewards Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#0f172a;
+    color:#fff;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+h1,h2,h3{
+    text-align:center;
+    color:#22ffcc;
+}
+p{
+    text-align:center;
+    color:#ddd;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:15px;
+}
+.card{
+    background:#111827;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+.card img{
+    width:150px;
+    height:150px;
+    object-fit:contain;
+    margin-bottom:10px;
+}
+button{
+    background:#22ffcc;
+    border:none;
+    padding:10px 20px;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+}
+button:hover{
+    background:#16c7a0;
+}
+input{
+    width:80%;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    margin-top:10px;
+}
+.section{
+    display:none;
+    margin-top:30px;
+}
+.progress{
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:15px;
+}
+.progress-bar{
+    height:18px;
+    width:0%;
+    background:#22ffcc;
+}
+.notice{
+    background:#052e2b;
+    padding:15px;
+    border-radius:10px;
+    margin-top:20px;
+}
+.footer{
+    margin-top:40px;
+    font-size:13px;
+    color:#aaa;
+    text-align:center;
+}
+#doneBtn{
+    display:none;
+}
+.timer{
+    margin-top:10px;
+    font-size:14px;
+    color:#9fffd8;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+<h1>🎮 Free Game Coins</h1>
+<p>Select your game and complete verification</p>
+
+<div class="grid">
+<div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbd6CYFvIaGJR7eWiE8C5O90bTBcrs9OUmcw&s"><h3>Free Fire</h3><button onclick="goID()">Claim</button></div>
+<div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjqtyBKXDMP1nQAKnvalJC-lfQwQyv0i7ftg&s"><h3>PUBG Mobile</h3><button onclick="goID()">Claim</button></div>
+<div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaIDnXmjHCCSqPdz2pWsTuVooCCDnuQCN1uA&s"><h3>BGMI</h3><button onclick="goID()">Claim</button></div>
+<div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1MzAkui3HLaG9EpAKGOWeIl-28yWxD9D_rw&s"><h3>Roblox</h3><button onclick="goID()">Claim</button></div>
+<div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzoYqqHrlXnjhxeemx7I_b5krjWKMxx-C__w&s"><h3>COD Mobile</h3><button onclick="goID()">Claim</button></div>
+<div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDnJIZJXi3_N3vych3DznexkbwrZUL_bU5xA&s"><h3>Clash of Clans</h3><button onclick="goID()">Claim</button></div>
+<div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtS4sZv_gqhio9QZzxMRwwuCzSyWUiqZxAvw&s"><h3>Fortnite</h3><button onclick="goID()">Claim</button></div>
+<div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6xxN2l8eDc5h6o-XIFrx462R6vbUOq2px0Q&s"><h3>Minecraft</h3><button onclick="goID()">Claim</button></div>
+</div>
+</div>
+
+<!-- GAME ID -->
+<div id="idPage" class="section">
+<h2>🔐 Enter Your Game ID</h2>
+<p>ID sirf reward send karne ke liye use hogi</p>
+<input type="text" placeholder="Enter Game ID">
+<br>
+<button onclick="goProgress()">Verify ID</button>
+</div>
+
+<!-- PROGRESS -->
+<div id="progressPage" class="section">
+<h2>🔄 Verifying Account</h2>
+<p>Completing security checks…</p>
+<div class="progress">
+<div class="progress-bar" id="bar"></div>
+</div>
+<p id="points">Points: 0 / 5</p>
+</div>
+
+<!-- CPA -->
+<div id="lockerPage" class="section">
+<h2>🔒 Human Verification</h2>
+<p>Complete 1 short task to unlock reward</p>
+
+<a href="" target="_self" onclick="startTimer()">
+<button>Complete Verification</button>
+</a>
+
+<div class="timer" id="timerText"></div>
+
+<br>
+<button id="doneBtn" onclick="goSuccess()">I Completed Task</button>
+</div>
+
+<!-- SUCCESS -->
+<div id="successPage" class="section">
+<h2>✅ Verification Successful</h2>
+<div class="notice">
+<p><strong>Status:</strong> Processing</p>
+<p>Your reward will be delivered within <strong>24 hours</strong>.</p>
+<p>Please do not submit again.</p>
+</div>
+</div>
+
+<div class="footer">
+✔ Secure System • ✔ Anti-Fraud Enabled  
+<br>© 2026 Game Rewards Platform
+</div>
+
+</div>
+
+<script>
+function goID(){
+    home.style.display="none";
+    idPage.style.display="block";
+}
+function goProgress(){
+    idPage.style.display="none";
+    progressPage.style.display="block";
+    let bar=document.getElementById("bar");
+    let pts=document.getElementById("points");
+    let w=0,p=0;
+    let i=setInterval(()=>{
+        if(w>=100){
+            clearInterval(i);
+            progressPage.style.display="none";
+            lockerPage.style.display="block";
+        }else{
+            w+=20;
+            p+=1;
+            bar.style.width=w+"%";
+            pts.innerText="Points: "+p+" / 5";
+        }
+    },600);
+}
+
+function startTimer(){
+    let time=20;
+    let txt=document.getElementById("timerText");
+    let btn=document.getElementById("doneBtn");
+    txt.innerText="Please wait "+time+" seconds...";
+    let t=setInterval(()=>{
+        time--;
+        txt.innerText="Please wait "+time+" seconds...";
+        if(time<=0){
+            clearInterval(t);
+            txt.innerText="You can continue now ✅";
+            btn.style.display="inline-block";
+        }
+    },1000);
+}
+
+function goSuccess(){
+    lockerPage.style.display="none";
+    successPage.style.display="block";
+}
+</script>
+
+</body>
+</html>

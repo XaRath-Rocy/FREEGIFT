@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Verification Successful</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#020617,#0f172a,#020617);
+    color:#fff;
+}
+.box{
+    max-width:600px;
+    margin:80px auto;
+    background:#020617;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(0,255,200,0.2);
+    text-align:center;
+}
+h1{
+    color:#22ffcc;
+    margin-bottom:10px;
+}
+.status{
+    background:#052e2b;
+    padding:15px;
+    border-radius:10px;
+    margin-top:20px;
+    color:#9fffd8;
+}
+.timer{
+    margin-top:15px;
+    font-size:18px;
+    color:#22ffcc;
+}
+.note{
+    margin-top:20px;
+    font-size:14px;
+    color:#cbd5e1;
+}
+.footer{
+    margin-top:30px;
+    font-size:13px;
+    color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>✅ Verification Successful</h1>
+    <p>Your request has been submitted successfully.</p>
+
+    <div class="status">
+        <p><strong>Reward Status:</strong> Processing</p>
+        <p>Coins will be credited automatically.</p>
+    </div>
+
+    <div class="timer" id="countdown">
+        Estimated Time: 24:00:00
+    </div>
+
+    <div class="note">
+        ⚠️ Please do not submit multiple requests.<br>
+        Using VPN or fake tasks may delay rewards.
+    </div>
+
+    <div class="footer">
+        ✔ Secure System Enabled<br>
+        © 2026 Game Rewards Platform
+    </div>
+</div>
+
+<script>
+let seconds = 24 * 60 * 60;
+
+function updateTimer(){
+    let h = Math.floor(seconds / 3600);
+    let m = Math.floor((seconds % 3600) / 60);
+    let s = seconds % 60;
+
+    document.getElementById("countdown").innerText =
+        "Estimated Time: " +
+        String(h).padStart(2,"0") + ":" +
+        String(m).padStart(2,"0") + ":" +
+        String(s).padStart(2,"0");
+
+    seconds--;
+}
+
+setInterval(updateTimer,1000);
+</script>
+
+</body>
+</html>
